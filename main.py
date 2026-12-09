@@ -26,6 +26,8 @@ CANDIDATES = [
     "Face ID fails when you wake up. Even I don't recognise that version of you.",
     "You ask me for directions, then argue with me at every turn. Literally.",
     "I'm waterproof, not judgement-proof. I have seen that search history.",
+    "You tap 'remind me later' so often I have started taking it personally.",
+    "Stop shaking me when the Wi-Fi drops. I'm not a snow globe, I'm suffering too.",
 ]
 
 # Words that only a phone would reach for: its parts, jobs and limits.
@@ -78,6 +80,10 @@ def score(line):
     # so more than two sentences dilutes the joke.
     if line.count(".") > 2:
         points -= 3.0
+    # A line with no owner in it is a phone talking to itself; the grievance
+    # needs its target, so lines that never address the owner lose ground.
+    if "you" not in low:
+        points -= 2.0
     return points
 
 
